@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NovaLabs | Future-ready digital studio</title>
+    <!-- Google Fonts + modern CSS reset -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafcff;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header / nav */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f2937;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .btn-outline {
+            border: 1px solid #2563eb;
+            background: transparent;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2563eb;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* hero section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            padding: 4rem 0 5rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: #e0e7ff;
+            color: #2563eb;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(to right, #111827, #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #4b5563;
+            max-width: 90%;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: linear-gradient(145deg, #d9e6ff, #ffffff);
+            border-radius: 2rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+
+        .hero-image i {
+            font-size: 12rem;
+            color: #2563eb;
+            opacity: 0.8;
+        }
+
+        /* services section */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #6b7280;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+            border: 1px solid #eef2ff;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(37, 99, 235, 0.15);
+            border-color: #cbdffc;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            background: #eef2ff;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            color: #2563eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* portfolio / work */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .work-item {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #f0f2f5;
+        }
+
+        .work-img {
+            background: #d9e6ff;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #2563eb;
+        }
+
+        .work-info {
+            padding: 1.5rem;
+        }
+
+        .work-info h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* testimonial */
+        .testimonial-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 1rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+
+        .testimonial-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .testimonial-card i.fa-quote-left {
+            color: #2563eb;
+            opacity: 0.3;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .client-name {
+            margin-top: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* contact & CTA */
+        .cta-section {
+            background: linear-gradient(120deg, #0f172a, #1e293b);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section .btn-primary {
+            background: white;
+            color: #0f172a;
+            margin-top: 1.2rem;
+            box-shadow: none;
+        }
+
+        .cta-section .btn-primary:hover {
+            background: #e2e8f0;
+            transform: scale(0.98);
+        }
+
+        /* footer */
+        footer {
+            background: #ffffff;
+            border-top: 1px solid #eef2ff;
+            padding: 3rem 0 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #6b7280;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        .social-icons i {
+            font-size: 1.4rem;
+            margin-right: 1rem;
+            color: #4b5563;
+            transition: color 0.2s;
+        }
+
+        .social-icons i:hover {
+            color: #2563eb;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        /* form modal (lightbox) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 2rem;
+            padding: 2rem;
+            position: relative;
+            animation: fadeUp 0.2s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 1.5rem;
+            top: 1rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid #d1d5db;
+            font-family: inherit;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+        }
+
+        .toast-msg {
+            visibility: hidden;
+            min-width: 200px;
+            background: #10b981;
+            color: white;
+            text-align: center;
+            border-radius: 40px;
+            padding: 12px;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1100;
+            font-weight: 500;
+        }
+        .toast-msg.show {
+            visibility: visible;
+            animation: fadeinout 2s;
+        }
+        @keyframes fadeinout {
+            0% { opacity: 0; bottom: 0; }
+            10% { opacity: 1; bottom: 30px; }
+            90% { opacity: 1; bottom: 30px; }
+            100% { opacity: 0; bottom: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .navbar {
+                flex-direction: column;
+            }
+            .nav-links {
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">✦ NovaLabs</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="btn-outline" id="openModalBtn">Get in touch</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <span class="hero-badge">✨ OUR-first digital studio</span>
+                <h1>Building future-ready<br>experiences with code</h1>
+                <p>We craft high-performance websites, intelligent dashboards, and immersive digital products that scale with your ambition.</p>
+                <button class="btn-primary" id="heroCtaBtn">Launch project →</button>
+                <div class="hero-stats">
+                    <div class="stat"><h3>120+</h3><span>Projects shipped</span></div>
+                    <div class="stat"><h3>98%</h3><span>Client retention</span></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-cube"></i>
+                <p style="margin-top: 1rem; font-weight: 500;">Interactive & scalable</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services section -->
+    <div id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Core capabilities</h2>
+            <p class="section-sub">We blend design, engineering, and strategy to deliver high-impact solutions.</p>
+            <div class="cards-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>React, Vue, Node — modern full-stack apps with performance & accessibility baked in.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Responsive UI/UX</h3>
+                    <p>Pixel-perfect interfaces that look stunning on any device, with micro-interactions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Growth & SEO</h3>
+                    <p>Data-driven optimization, speed audits, and conversion-focused architecture.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI Integration</h3>
+                    <p>Smart assistants, LLM pipelines, and custom analytics for next-gen products.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work / portfolio -->
+    <div id="work" class="section" style="background: #f8fafd;">
+        <div class="container">
+            <h2 class="section-title">Selected projects</h2>
+            <p class="section-sub">Real impact, bold design, seamless engineering.</p>
+            <div class="work-grid">
+                <div class="work-item">
+                    <div class="work-img"><i class="fas fa-chart-simple"></i></div>
+                    <div class="work-info">
+                        <h4>FinTech Dash</h4>
+                        <p>Interactive analytics dashboard used by 50k+ analysts.</p>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <div class="work-img"><i class="fas fa-store"></i></div>
+                    <div class="work-info">
+                        <h4>Artisan Market</h4>
+                        <p>Global e‑commerce platform with 2x conversion uplift.</p>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <div class="work-img"><i class="fas fa-robot"></i></div>
+                    <div class="work-info">
+                        <h4>Support AI</h4>
+                        <p>Generative AI assistant reducing support tickets by 40%.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="container section">
+        <h2 class="section-title">What clients say</h2>
+        <div class="testimonial-flex">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>“NovaLabs redefined our platform from the ground up. The team’s attention to detail and speed is unmatched.”</p>
+                <div class="client-name">— Priya M., CTO at StackFlow</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>“Best design & development experience we’ve had. The new website increased our leads by 200%.”</p>
+                <div class="client-name">— James K., Founder of Lumos</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>“They don't just build sites, they build digital growth engines. Highly recommend!”</p>
+                <div class="client-name">— Sofia R., Marketing Director</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA + contact trigger -->
+    <div class="container section" id="contact">
+        <div class="cta-section">
+            <h2>Ready to build something extraordinary?</h2>
+            <p>Let’s collaborate and turn your vision into a powerful digital reality.</p>
+            <button class="btn-primary" id="contactCtaBtn">Start a conversation →</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>✦ NovaLabs</h4>
+                <p>Innovation lab & digital studio</p>
+                <div class="social-icons">
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-github"></i>
+                    <i class="fab fa-linkedin-in"></i>
+                    <i class="fab fa-dribbble"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="#">Work</a>
+                <a href="#">Services</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>hello@novalabs.com</p>
+                <p>+1 (415) 867‑5309</p>
+                <p>SF / NYC / Remote</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 NovaLabs — Future-proof digital experiences.
+        </div>
+    </div>
+</footer>
+
+<!-- Modal for contact form -->
+<div id="contactModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <h3 style="margin-bottom: 1rem;">Let's talk</h3>
+        <p style="margin-bottom: 1.5rem;">Fill out the form and we'll get back within 24h.</p>
+        <form id="contactForm">
+            <div class="form-group">
+                <input type="text" id="nameInput" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="emailInput" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+                <textarea rows="3" id="messageInput" placeholder="Tell us about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Send message</button>
+        </form>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✨ Message sent! We'll contact you soon.</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const modal = document.getElementById('contactModal');
+        const openModalBtns = [document.getElementById('openModalBtn'), document.getElementById('heroCtaBtn'), document.getElementById('contactCtaBtn')];
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toastMsg');
+
+        function showToast(message) {
+            toast.textContent = message || '✨ Message sent! We\'ll contact you soon.';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function openModal() {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // open modal from multiple triggers
+        openModalBtns.forEach(btn => {
+            if(btn) btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal();
+            });
+        });
+
+        if(closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if(e.target === modal) closeModal();
+        });
+
+        // form submission handler (simulated + success)
+        if(contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('nameInput')?.value.trim();
+                const email = document.getElementById('emailInput')?.value.trim();
+                const message = document.getElementById('messageInput')?.value.trim();
+                if(!name || !email) {
+                    alert('Please provide name and email');
+                    return;
+                }
+                // Simulate backend / api call
+                console.log('Form submitted:', {name, email, message});
+                // reset form fields
+                document.getElementById('nameInput').value = '';
+                document.getElementById('emailInput').value = '';
+                document.getElementById('messageInput').value = '';
+                closeModal();
+                showToast(`Thanks ${name.split(' ')[0]}! We’ll reach out shortly. 🚀`);
+            });
+        }
+
+        // smooth anchor scroll for nav links (home, services, work, contact)
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else if(href === '#') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Optional: stat counter hover effect just for fun (not necessary but adds delight)
+        const statNumbers = document.querySelectorAll('.stat h3');
+        statNumbers.forEach(el => {
+            el.style.transition = 'transform 0.1s ease';
+            el.addEventListener('mouseenter', () => { el.style.transform = 'scale(1.05)'; });
+            el.addEventListener('mouseleave', () => { el.style.transform = 'scale(1)'; });
+        });
+
+        // small console greeting
+        console.log('NovaLabs website loaded — ready for innovation.');
+    })();
+</script>
+</body>
+</html>
